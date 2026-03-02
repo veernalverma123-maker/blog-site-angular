@@ -1,0 +1,76 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-body">
+          <h2 class="card-title mb-4">Add New Blog</h2>
+          
+          <form [formGroup]="addBlogForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="blogName" class="form-label">Blog Name</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="blogName"
+                formControlName="blogName"
+                [class.is-invalid]="submitted && f['blogName'].errors"
+                placeholder="Minimum 20 characters">
+              <div class="invalid-feedback" *ngIf="submitted && f['blogName'].errors">
+                Blog name must be at least 20 characters
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="category" class="form-label">Category</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="category"
+                formControlName="category"
+                [class.is-invalid]="submitted && f['category'].errors"
+                placeholder="Minimum 20 characters">
+              <div class="invalid-feedback" *ngIf="submitted && f['category'].errors">
+                Category must be at least 20 characters
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="article" class="form-label">Article Content</label>
+              <textarea 
+                class="form-control" 
+                id="article"
+                formControlName="article"
+                rows="10"
+                (input)="countWords()"
+                [class.is-invalid]="submitted && f['article'].errors"
+                placeholder="Minimum 1000 words"></textarea>
+              <small class="form-text text-muted">Word count: {{ wordCount }}</small>
+              <div class="invalid-feedback" *ngIf="submitted && f['article'].errors">
+                Article must be at least 1000 words
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="authorName" class="form-label">Author Name</label>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="authorName"
+                formControlName="authorName"
+                [class.is-invalid]="submitted && f['authorName'].errors">
+              <div class="invalid-feedback" *ngIf="submitted && f['authorName'].errors">
+                Author name is required
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" [disabled]="loading">
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              Add Blog
+            </button>
+            <a href="/my-blogs" class="btn btn-secondary ms-2">Cancel</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

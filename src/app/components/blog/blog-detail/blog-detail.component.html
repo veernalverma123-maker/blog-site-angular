@@ -1,0 +1,37 @@
+<div class="container mt-4 blog-detail-container">
+  <div *ngIf="blog" class="row">
+    <div class="col-lg-8 offset-lg-2">
+      <button class="btn btn-secondary mb-4" (click)="goBack()">
+        ← Back to My Blogs
+      </button>
+
+      <article class="blog-article card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="blog-title mb-3">{{ blog.blogName }}</h1>
+
+          <div class="blog-meta mb-4 pb-3 border-bottom">
+            <span class="badge bg-info me-2">{{ blog.category }}</span>
+            <small class="text-muted">
+              By <strong>{{ blog.authorName }}</strong> on 
+              <strong>{{ blog.createdAt | date: 'MMM d, yyyy' }}</strong>
+            </small>
+          </div>
+
+          <div class="blog-content lh-lg">
+            {{ blog.article }}
+          </div>
+
+          <div class="blog-footer mt-4 pt-4 border-top">
+            <button class="btn btn-secondary" (click)="goBack()">
+              ← Back to My Blogs
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div *ngIf="!blog" class="text-center mt-5">
+    <p class="text-muted">Blog not found. <a href="/my-blogs">Go back</a></p>
+  </div>
+</div>

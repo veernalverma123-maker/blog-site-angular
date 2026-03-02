@@ -1,0 +1,60 @@
+<div class="dashboard-container">
+  <div class="hero-section">
+    <div class="container-lg">
+      <h1 class="hero-title">Welcome to BlogSite</h1>
+      <p class="hero-subtitle">Share your thoughts with the world</p>
+    </div>
+  </div>
+
+  <div class="container-lg mt-5 mb-5">
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <h5 class="feature-title">Create Blog</h5>
+          <p class="feature-description">Write and publish your thoughts</p>
+          <button class="btn btn-primary w-100" (click)="navigateTo('/add-blog')">
+            Start Writing
+          </button>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <h5 class="feature-title">My Blogs</h5>
+          <p class="feature-description">Manage all your published posts</p>
+          <button class="btn btn-outline-secondary w-100" (click)="navigateTo('/my-blogs')">
+            View Blogs
+          </button>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <h5 class="feature-title">Discover</h5>
+          <p class="feature-description">Explore blogs from other writers</p>
+          <button class="btn btn-outline-secondary w-100" (click)="navigateTo('/search-blogs')">
+            Search Blogs
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-5 pt-4 border-top">
+      <h4 class="mb-4">Account Info</h4>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="stat-card">
+            <p class="stat-label">Username</p>
+            <p class="stat-value">{{ currentUser?.userName || 'User' }}</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="stat-card">
+            <p class="stat-label">Status</p>
+            <p class="stat-value"><span class="badge bg-dark">Active</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
